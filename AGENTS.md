@@ -16,5 +16,6 @@
 
 ## Runtime constraints
 
-- `conform.nvim` and `nvim-lspconfig` enable only when `IN_NIX_SHELL` is set. Test changes to their behavior from `nix develop`, not a bare Neovim session.
+- `nvim-lspconfig` enables only when `IN_NIX_SHELL` is set; test LSP changes from `nix develop`. `conform.nvim` always loads.
+- `lua/plugins/mason.lua` installs formatters and language servers outside Nix. Its bin directory is appended to `PATH`, so Nix-shell and system binaries win; keep its tool list in sync with `conform.lua` and `lsp/setup.lua`.
 - Rust and TypeScript integrations are separately conditional on required executables. Rustaceanvim invokes `rust-analyzer` from `/usr/lib/rustup/bin/rust-analyzer`; preserve or deliberately revise that system-specific path when changing Rust support.
