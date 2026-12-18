@@ -89,8 +89,16 @@ function M.setup_capabilities()
 	end
 end
 
+local function is_available(name)
+	local cmd = vim.lsp.config[name] and vim.lsp.config[name].cmd
+	if type(cmd) ~= 'table' then
+		return true
+	end
+	return vim.fn.executable(cmd[1]) == 1
+end
+
 function M.enable_lsp_servers()
-	local names = vim.tbl_keys(servers)
+	local names = vim.tbl_filter(is_available, vim.tbl_keys(servers))
 	vim.lsp.enable(names)
 end
 
