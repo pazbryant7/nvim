@@ -58,22 +58,7 @@ return {
 		{
 			'<leader>cf',
 			function()
-				local mode = vim.fn.mode()
-				if mode == 'v' or mode == 'V' or mode == '\22' then
-					pcall(function()
-						require('conform').format({
-							lsp_format = 'fallback',
-							range = {
-								start = { vim.fn.line("'<"), 1 },
-								['end'] = { vim.fn.line("'>"), vim.fn.col("'>") },
-							},
-						})
-					end)
-				else
-					pcall(function()
-						require('conform').format({ lsp_format = 'fallback' })
-					end)
-				end
+				require('conform').format({ lsp_format = 'fallback' })
 			end,
 			mode = { 'n', 'v' },
 			desc = 'Conform Format Buffer/Selection',
