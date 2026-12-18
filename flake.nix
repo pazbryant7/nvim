@@ -1,5 +1,5 @@
 {
-  description = "Full-stack dev environment (replaces Mason toolchain)";
+  description = "Full-stack dev environment (takes precedence over Mason tools)";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
