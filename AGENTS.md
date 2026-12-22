@@ -2,7 +2,7 @@
 
 ## Tooling and verification
 
-- Enter the pinned development environment with `nix develop`; it supplies `just`, `stylua`, `oxfmt`, Lua tooling, Node, and other editor dependencies.
+- `just`, `stylua`, and `oxfmt` come from the system or Mason (`:MasonToolsInstall`); there is no pinned development environment.
 - Run `just` (the default recipe) to format the entire repository: it runs `stylua --config-path .stylua.toml .` followed by `oxfmt --write .`. There are no repository-defined test, lint, or CI commands.
 - Lua uses tabs, 2-wide indentation, single-quote preference, and sorted `require`s as defined by `.stylua.toml`. `oxfmt` formats JSON and Markdown according to `.oxfmtrc.json`.
 - `lazy-lock.json` is a lazy.nvim-generated local lockfile and is intentionally ignored; do not add it to commits.
@@ -16,6 +16,6 @@
 
 ## Runtime constraints
 
-- `nvim-lspconfig` enables only when `IN_NIX_SHELL` is set; test LSP changes from `nix develop`. `conform.nvim` always loads.
-- `lua/plugins/mason.lua` installs formatters and language servers outside Nix. Its bin directory is appended to `PATH`, so Nix-shell and system binaries win; keep its tool list in sync with `conform.lua` and `lsp/setup.lua`.
+- `nvim-lspconfig` enables only when `NVIM_CODE` is set (the `nvc` shell alias); test LSP changes with `nvc`. `conform.nvim` always loads.
+- `lua/plugins/mason.lua` installs formatters and language servers. Its bin directory is appended to `PATH`, so system binaries win; keep its tool list in sync with `conform.lua` and `lsp/setup.lua`.
 - Rust and TypeScript integrations are separately conditional on required executables. Rustaceanvim invokes `rust-analyzer` from `/usr/lib/rustup/bin/rust-analyzer`; preserve or deliberately revise that system-specific path when changing Rust support.

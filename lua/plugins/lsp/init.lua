@@ -2,7 +2,7 @@ return {
 	{
 		'neovim/nvim-lspconfig',
 		enabled = function()
-			return os.getenv('IN_NIX_SHELL') ~= nil
+			return os.getenv('NVIM_CODE') ~= nil
 		end,
 		event = { 'BufReadPre', 'BufNewFile' },
 		dependencies = { 'saghen/blink.cmp' },
