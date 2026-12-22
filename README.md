@@ -10,7 +10,6 @@ but complete editing experience. Free for anyone to use or adapt.
 .
 ├── init.lua                  # Entry point
 ├── justfile                  # Convenience commands
-├── flake.nix                 # Pinned development environment
 ├── .stylua.toml              # Lua formatter config
 ├── lua/
 │   ├── config/               # Core Neovim settings

@@ -3,7 +3,6 @@ local tools = {
 	'stylua',
 	'oxfmt',
 	'shfmt',
-	'nixfmt',
 	'clang-format',
 	'ruff',
 	{ 'gofumpt', requires = 'go' },
@@ -19,7 +18,6 @@ local tools = {
 	'dockerfile-language-server',
 	'docker-compose-language-service',
 	{ 'gopls', requires = 'go' },
-	{ 'nil', requires = 'cargo' },
 
 	-- linters
 	'shellcheck',

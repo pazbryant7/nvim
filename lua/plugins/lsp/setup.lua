@@ -1,7 +1,6 @@
 local M = {}
 
 local servers = {
-	nil_ls = {},
 	bashls = {},
 	yamlls = {},
 	clangd = {},
